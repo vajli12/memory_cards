@@ -79,3 +79,19 @@ Future<void> scheduleDailyReminder(TimeOfDay time) async {
 Future<void> cancelDailyReminder() async {
   await _plugin.cancel(0);
 }
+Future<void> showTestNotification() async {
+  await _plugin.show(
+    1,
+    'Memory Cards',
+    'Test notification: it works!',
+    const NotificationDetails(
+      android: AndroidNotificationDetails(
+        'daily_reminder',
+        'Daily reminder',
+        channelDescription: 'Reminds you to add a memory every day',
+        importance: Importance.defaultImportance,
+        priority: Priority.defaultPriority,
+      ),
+    ),
+  );
+}

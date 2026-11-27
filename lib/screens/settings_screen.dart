@@ -69,6 +69,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<void> _sendTest() async {
+    try {
+      final allowed = await requestNotificationPermission();
+      if (!allowed) {
+        _showMessage('Notifications are blocked. Allow them in the phone settings.');
+        return;
+      }
+      await showTestNotification();
+    } catch (e) {
+      _showMessage('Test failed: $e');
+    }
+  }
+
   Widget _sectionTitle(String text) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
@@ -135,6 +148,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: const Text('Reminder time'),
             subtitle: Text(_time.format(context)),
             onTap: _enabled ? _pickTime : null,
+          ),
+          ListTile(
+            leading: const Icon(Icons.notification_add_outlined),
+            title: const Text('Send test notification'),
+            subtitle: const Text('Check that notifications work on this phone'),
+            onTap: _sendTest,
           ),
           const Divider(),
           _sectionTitle('About'),

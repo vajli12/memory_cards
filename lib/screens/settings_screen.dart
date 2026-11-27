@@ -162,6 +162,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: Text('Memory Cards'),
             subtitle: Text('Version 1.0'),
           ),
+          ListTile(
+            leading: const Icon(Icons.schedule_send_outlined),
+            title: const Text('Schedule test in 1 minute'),
+            subtitle: const Text('Then close the app and wait'),
+            onTap: () async {
+              try {
+                final allowed = await requestNotificationPermission();
+                if (!allowed) {
+                  _showMessage('Notifications are blocked. Allow them in the phone settings.');
+                  return;
+                }
+                await scheduleTestInOneMinute();
+                final count = await pendingNotificationCount();
+                _showMessage('Scheduled. Waiting notifications: $count');
+              } catch (e) {
+                _showMessage('Schedule failed: $e');
+              }
+            },
+          ),
         ],
       ),
     );
